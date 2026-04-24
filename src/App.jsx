@@ -43,6 +43,12 @@ function App() {
     setTasks(prev => prev.filter(t => t.id !== id))
   }
 
+  const updateProgress = (id, value) => {
+    setTasks(prev => prev.map(t =>
+      t.id === id ? { ...t, progress: value, done: value === 100 } : t
+    ))
+  }
+
   const clearCompleted = () => {
     setTasks(prev => prev.filter(t => !(t.done && t.type === activeTab)))
   }
@@ -152,6 +158,7 @@ function App() {
                   task={task}
                   onToggle={toggleDone}
                   onDelete={deleteTask}
+                  onProgress={updateProgress}
                 />
                 <div className="task-timestamp">{formatTimestamp(task.createdAt)}</div>
               </div>
